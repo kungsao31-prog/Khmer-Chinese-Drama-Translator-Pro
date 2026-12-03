@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -28,6 +28,9 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
+
+      - name: Accept SDK licenses
+        run: yes | sdkmanager --licenses
 
       - name: Install Android packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
